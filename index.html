@@ -1,0 +1,2378 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sou9na - Marketplace</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --primary:#635bff;
+    --primary-dark:#5148df;
+    --bg:#f7f8fc;
+    --text:#171717;
+    --muted:#777;
+    --border:#e7e7ee;
+    --danger:#ef4444;
+    --success:#16a34a;
+    --white:#fff;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+button,input,select,textarea{
+    font-family:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.hidden{
+    display:none!important;
+}
+
+
+/* ================= HEADER ================= */
+
+header{
+    height:76px;
+    background:white;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 7%;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:900;
+}
+
+.logo span{
+    color:var(--primary);
+}
+
+nav{
+    display:flex;
+    gap:28px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#555;
+    font-weight:600;
+}
+
+nav a:hover{
+    color:var(--primary);
+}
+
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.btn-primary{
+    background:var(--primary);
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:10px;
+    font-weight:700;
+}
+
+.btn-primary:hover{
+    background:var(--primary-dark);
+}
+
+.btn-outline{
+    background:white;
+    color:var(--primary);
+    border:1px solid var(--primary);
+    padding:11px 18px;
+    border-radius:10px;
+    font-weight:700;
+}
+
+.btn-outline:hover{
+    background:#f2f1ff;
+}
+
+.btn-danger{
+    background:#fff0f0;
+    color:var(--danger);
+    border:none;
+    padding:10px 14px;
+    border-radius:9px;
+    font-weight:700;
+}
+
+.btn-danger:hover{
+    background:#ffe1e1;
+}
+
+.btn-success{
+    background:#16a34a;
+    color:white;
+    border:none;
+    padding:12px 18px;
+    border-radius:10px;
+    font-weight:700;
+}
+
+.btn-success:hover{
+    background:#12813b;
+}
+
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:500px;
+    display:flex;
+    align-items:center;
+    padding:70px 7%;
+
+    background:
+    radial-gradient(circle at 85% 30%,#dcd9ff,transparent 35%),
+    linear-gradient(135deg,#fff,#f1f0ff);
+}
+
+.hero-content{
+    max-width:700px;
+}
+
+.badge{
+    display:inline-block;
+    background:#e9e7ff;
+    color:var(--primary);
+    padding:9px 16px;
+    border-radius:30px;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:64px;
+    line-height:1.05;
+    margin-bottom:24px;
+}
+
+.hero h1 span{
+    color:var(--primary);
+}
+
+.hero-text{
+    color:#666;
+    font-size:18px;
+    line-height:1.7;
+    max-width:600px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:12px;
+    margin-top:30px;
+}
+
+.big{
+    padding:15px 24px;
+}
+
+
+/* ================= SEARCH ================= */
+
+.search-section{
+    max-width:1100px;
+    margin:-35px auto 50px;
+    background:white;
+    padding:18px;
+    border-radius:16px;
+    box-shadow:0 10px 35px rgba(0,0,0,.08);
+    display:flex;
+    gap:15px;
+}
+
+.search-box{
+    flex:1;
+    background:#f5f5f8;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:0 15px;
+}
+
+.search-box input{
+    width:100%;
+    border:none;
+    outline:none;
+    background:transparent;
+    padding:15px;
+    font-size:15px;
+}
+
+.search-section select{
+    width:220px;
+}
+
+
+/* ================= PRODUCTS ================= */
+
+.products-section{
+    max-width:1100px;
+    margin:auto;
+    padding:0 20px 80px;
+}
+
+.section-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+}
+
+.small-title{
+    color:var(--primary);
+    font-size:12px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+.section-header h2{
+    font-size:32px;
+    margin-top:5px;
+}
+
+.products-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+    margin-top:30px;
+}
+
+.product-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:17px;
+    overflow:hidden;
+    transition:.25s;
+    cursor:pointer;
+}
+
+.product-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+}
+
+.product-image{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    background:#eee;
+}
+
+.product-info{
+    padding:18px;
+}
+
+.product-category{
+    color:var(--primary);
+    font-size:12px;
+    font-weight:800;
+}
+
+.product-info h3{
+    font-size:19px;
+    margin:8px 0;
+}
+
+.price{
+    font-size:21px;
+    font-weight:900;
+}
+
+.location{
+    color:#777;
+    font-size:14px;
+    margin-top:10px;
+}
+
+.description{
+    color:#777;
+    font-size:14px;
+    line-height:1.5;
+    margin-top:10px;
+}
+
+.owner{
+    font-size:13px;
+    color:#999;
+    margin-top:12px;
+    padding-top:12px;
+    border-top:1px solid #eee;
+}
+
+
+/* ================= EMPTY ================= */
+
+.empty{
+    grid-column:1/-1;
+    text-align:center;
+    background:white;
+    padding:50px 20px;
+    border-radius:15px;
+    color:#777;
+}
+
+
+/* ================= MODALS ================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.58);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:500;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-content{
+    background:white;
+    width:100%;
+    max-width:460px;
+    max-height:90vh;
+    overflow-y:auto;
+    padding:30px;
+    border-radius:20px;
+    position:relative;
+    box-shadow:0 20px 60px rgba(0,0,0,.25);
+}
+
+.close{
+    position:absolute;
+    right:18px;
+    top:12px;
+    border:none;
+    background:none;
+    font-size:30px;
+    color:#777;
+}
+
+.modal-content h2{
+    margin-bottom:8px;
+}
+
+.modal-subtitle{
+    color:#777;
+    margin-bottom:20px;
+}
+
+.modal-content input,
+.modal-content select,
+.modal-content textarea{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    outline:none;
+    margin-bottom:12px;
+}
+
+.modal-content input:focus,
+.modal-content select:focus,
+.modal-content textarea:focus{
+    border-color:var(--primary);
+}
+
+textarea{
+    min-height:100px;
+    resize:vertical;
+}
+
+.full{
+    width:100%;
+}
+
+.switch{
+    text-align:center;
+    color:#777;
+    margin-top:20px;
+}
+
+.switch span{
+    color:var(--primary);
+    font-weight:700;
+    cursor:pointer;
+}
+
+
+/* ================= PRODUCT DETAILS ================= */
+
+.details-image{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:14px;
+    margin-bottom:20px;
+}
+
+.details-category{
+    color:var(--primary);
+    font-size:13px;
+    font-weight:800;
+}
+
+.details-title{
+    font-size:28px;
+    margin:8px 0;
+}
+
+.details-price{
+    font-size:25px;
+    font-weight:900;
+    margin:10px 0;
+}
+
+.details-info{
+    background:#f7f7fa;
+    padding:15px;
+    border-radius:12px;
+    margin:15px 0;
+}
+
+.details-info p{
+    margin:7px 0;
+    color:#555;
+}
+
+.contact-box{
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:15px;
+    margin-top:18px;
+}
+
+.phone-number{
+    font-size:19px;
+    font-weight:800;
+    margin:8px 0 14px;
+}
+
+
+/* ================= ACCOUNT ================= */
+
+.account-box{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.avatar{
+    width:70px;
+    height:70px;
+    margin:0 auto 12px;
+    background:#e9e7ff;
+    color:var(--primary);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:27px;
+    font-weight:900;
+}
+
+.account-name{
+    font-size:20px;
+    font-weight:800;
+}
+
+.account-email{
+    color:#777;
+    font-size:14px;
+    margin-top:5px;
+}
+
+
+/* ================= MY PRODUCT ================= */
+
+.my-product{
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:12px;
+    margin-bottom:10px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+}
+
+.my-product img{
+    width:75px;
+    height:75px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.my-product-info{
+    flex:1;
+}
+
+.my-product-name{
+    font-weight:800;
+}
+
+.my-product-price{
+    font-weight:800;
+    margin-top:5px;
+}
+
+.my-product-location{
+    color:#777;
+    font-size:13px;
+    margin-top:4px;
+}
+
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#171717;
+    color:white;
+    text-align:center;
+    padding:35px 20px;
+}
+
+footer span{
+    color:#8a83ff;
+}
+
+
+/* ================= MOBILE ================= */
+
+@media(max-width:850px){
+
+    header{
+        padding:0 20px;
+    }
+
+    nav{
+        display:none;
+    }
+
+    .hero{
+        padding:60px 25px;
+    }
+
+    .hero h1{
+        font-size:45px;
+    }
+
+    .search-section{
+        margin:-25px 20px 40px;
+        flex-direction:column;
+    }
+
+    .search-section select{
+        width:100%;
+    }
+
+    .products-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:600px){
+
+    .header-actions .btn-outline{
+        display:none;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+    }
+
+    .products-grid{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:40px;
+    }
+
+    .details-image{
+        height:230px;
+    }
+
+}
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="logo">
+        Sou9na<span>.</span>
+    </div>
+
+    <nav>
+        <a href="#" onclick="showHome();return false;">
+            Accueil
+        </a>
+
+        <a href="#products">
+            Produits
+        </a>
+
+        <a href="#" onclick="openMyProducts();return false;">
+            Mes produits
+        </a>
+    </nav>
+
+    <div class="header-actions">
+
+        <button
+            id="loginBtn"
+            class="btn-outline"
+            onclick="openAuth()"
+        >
+            Connexion
+        </button>
+
+        <button
+            class="btn-primary"
+            onclick="addProduct()"
+        >
+            + Vendre
+        </button>
+
+        <button
+            id="logoutBtn"
+            class="btn-outline hidden"
+            onclick="logout()"
+        >
+            Déconnexion
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<main>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            🛍️ Marketplace tunisienne
+        </div>
+
+        <h1>
+            Achète. Vends.<br>
+            <span>Simplement.</span>
+        </h1>
+
+        <p class="hero-text">
+            Trouve des produits près de chez toi ou
+            mets tes propres produits en vente en quelques secondes.
+        </p>
+
+        <div class="hero-buttons">
+
+            <button
+                class="btn-primary big"
+                onclick="scrollProducts()"
+            >
+                Voir les produits
+            </button>
+
+            <button
+                class="btn-outline big"
+                onclick="addProduct()"
+            >
+                + Vendre un produit
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SEARCH ================= -->
+
+<section class="search-section">
+
+    <div class="search-box">
+
+        🔎
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Chercher un produit..."
+            oninput="updateProducts()"
+        >
+
+    </div>
+
+    <select
+        id="categoryFilter"
+        onchange="updateProducts()"
+    >
+
+        <option value="all">
+            Toutes les catégories
+        </option>
+
+        <option value="Téléphones">
+            Téléphones
+        </option>
+
+        <option value="Informatique">
+            Informatique
+        </option>
+
+        <option value="Vêtements">
+            Vêtements
+        </option>
+
+        <option value="Maison">
+            Maison
+        </option>
+
+        <option value="Autres">
+            Autres
+        </option>
+
+    </select>
+
+</section>
+
+
+<!-- ================= PRODUCTS ================= -->
+
+<section
+    class="products-section"
+    id="products"
+>
+
+    <div class="section-header">
+
+        <div>
+
+            <p class="small-title">
+                DÉCOUVRIR
+            </p>
+
+            <h2>
+                Produits récents
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div
+        id="productsGrid"
+        class="products-grid"
+    ></div>
+
+</section>
+
+</main>
+
+
+<!-- ================= AUTH MODAL ================= -->
+
+<div
+    id="authModal"
+    class="modal"
+>
+
+<div class="modal-content">
+
+    <button
+        class="close"
+        onclick="closeAuth()"
+    >
+        ×
+    </button>
+
+
+    <!-- LOGIN -->
+
+    <div id="loginForm">
+
+        <h2>
+            Bienvenue 👋
+        </h2>
+
+        <p class="modal-subtitle">
+            Connecte-toi pour vendre tes produits.
+        </p>
+
+        <input
+            id="loginEmail"
+            type="email"
+            placeholder="Email"
+        >
+
+        <input
+            id="loginPassword"
+            type="password"
+            placeholder="Mot de passe"
+        >
+
+        <button
+            class="btn-primary full"
+            onclick="login()"
+        >
+            Se connecter
+        </button>
+
+        <p class="switch">
+
+            Pas encore de compte ?
+
+            <span onclick="showRegister()">
+                Créer un compte
+            </span>
+
+        </p>
+
+    </div>
+
+
+    <!-- REGISTER -->
+
+    <div
+        id="registerForm"
+        class="hidden"
+    >
+
+        <h2>
+            Créer un compte 🚀
+        </h2>
+
+        <p class="modal-subtitle">
+            Rejoins Sou9na gratuitement.
+        </p>
+
+        <input
+            id="registerName"
+            type="text"
+            placeholder="Nom"
+        >
+
+        <input
+            id="registerPhone"
+            type="tel"
+            placeholder="Numéro de téléphone"
+        >
+
+        <input
+            id="registerEmail"
+            type="email"
+            placeholder="Email"
+        >
+
+        <input
+            id="registerPassword"
+            type="password"
+            placeholder="Mot de passe"
+        >
+
+        <button
+            class="btn-primary full"
+            onclick="register()"
+        >
+            Créer un compte
+        </button>
+
+        <p class="switch">
+
+            Déjà un compte ?
+
+            <span onclick="showLogin()">
+                Se connecter
+            </span>
+
+        </p>
+
+    </div>
+
+</div>
+
+</div>
+
+
+<!-- ================= ADD PRODUCT ================= -->
+
+<div
+    id="productModal"
+    class="modal"
+>
+
+<div class="modal-content">
+
+    <button
+        class="close"
+        onclick="closeProduct()"
+    >
+        ×
+    </button>
+
+    <h2>
+        Ajouter un produit 📦
+    </h2>
+
+    <p class="modal-subtitle">
+        Mets ton produit en vente.
+    </p>
+
+
+    <input
+        id="productName"
+        type="text"
+        placeholder="Nom du produit *"
+    >
+
+
+    <input
+        id="productPrice"
+        type="number"
+        min="0"
+        placeholder="Prix en DT *"
+    >
+
+
+    <select id="productCategory">
+
+        <option value="">
+            Choisir une catégorie *
+        </option>
+
+        <option value="Téléphones">
+            Téléphones
+        </option>
+
+        <option value="Informatique">
+            Informatique
+        </option>
+
+        <option value="Vêtements">
+            Vêtements
+        </option>
+
+        <option value="Maison">
+            Maison
+        </option>
+
+        <option value="Autres">
+            Autres
+        </option>
+
+    </select>
+
+
+    <input
+        id="productLocation"
+        type="text"
+        placeholder="Ville / localisation *"
+    >
+
+
+    <input
+        id="productImage"
+        type="url"
+        placeholder="URL de la photo"
+    >
+
+
+    <textarea
+        id="productDescription"
+        placeholder="Description du produit..."
+    ></textarea>
+
+
+    <button
+        class="btn-primary full"
+        onclick="publishProduct()"
+    >
+        Publier le produit
+    </button>
+
+</div>
+
+</div>
+
+
+<!-- ================= PRODUCT DETAILS ================= -->
+
+<div
+    id="detailsModal"
+    class="modal"
+>
+
+<div class="modal-content">
+
+    <button
+        class="close"
+        onclick="closeDetails()"
+    >
+        ×
+    </button>
+
+    <div id="detailsContent"></div>
+
+</div>
+
+</div>
+
+
+<!-- ================= MY PRODUCTS ================= -->
+
+<div
+    id="myProductsModal"
+    class="modal"
+>
+
+<div class="modal-content">
+
+    <button
+        class="close"
+        onclick="closeMyProducts()"
+    >
+        ×
+    </button>
+
+    <div class="account-box">
+
+        <div
+            class="avatar"
+            id="avatar"
+        >
+            U
+        </div>
+
+        <div
+            class="account-name"
+            id="accountName"
+        >
+            Utilisateur
+        </div>
+
+        <div
+            class="account-email"
+            id="accountEmail"
+        >
+            email
+        </div>
+
+    </div>
+
+
+    <h2>
+        Mes produits 📦
+    </h2>
+
+    <p
+        class="modal-subtitle"
+        id="myProductsCount"
+    >
+        0 produit
+    </p>
+
+
+    <div id="myProductsList"></div>
+
+</div>
+
+</div>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <p>
+        © 2026 <span>Sou9na</span> — Marketplace
+    </p>
+
+</footer>
+
+
+<script>
+
+/* =====================================================
+   DATA
+===================================================== */
+
+
+const defaultProducts = [
+
+    {
+        id:1,
+        name:"iPhone XS Max",
+        price:850,
+        category:"Téléphones",
+        location:"Nabeul",
+        image:"https://images.unsplash.com/photo-1592286927505-2fd7f8b7b2b6?w=900",
+        description:"iPhone en bon état.",
+        owner:"demo",
+        ownerName:"Vendeur",
+        phone:""
+    },
+
+    {
+        id:2,
+        name:"PC Portable",
+        price:1200,
+        category:"Informatique",
+        location:"Sfax",
+        image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=900",
+        description:"PC portable performant.",
+        owner:"demo",
+        ownerName:"Vendeur",
+        phone:""
+    },
+
+    {
+        id:3,
+        name:"Casque Bluetooth",
+        price:120,
+        category:"Autres",
+        location:"Tunis",
+        image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=900",
+        description:"Casque Bluetooth en très bon état.",
+        owner:"demo",
+        ownerName:"Vendeur",
+        phone:""
+    }
+
+];
+
+
+/* =====================================================
+   STORAGE
+===================================================== */
+
+
+let users =
+    JSON.parse(
+        localStorage.getItem("sou9na_users")
+    ) || [];
+
+
+let products =
+    JSON.parse(
+        localStorage.getItem("sou9na_products")
+    ) || defaultProducts;
+
+
+let currentUser =
+    JSON.parse(
+        localStorage.getItem("sou9na_currentUser")
+    ) || null;
+
+
+/* =====================================================
+   SAVE
+===================================================== */
+
+
+function saveUsers(){
+
+    localStorage.setItem(
+        "sou9na_users",
+        JSON.stringify(users)
+    );
+
+}
+
+
+function saveProducts(){
+
+    localStorage.setItem(
+        "sou9na_products",
+        JSON.stringify(products)
+    );
+
+}
+
+
+function saveCurrentUser(){
+
+    if(currentUser){
+
+        localStorage.setItem(
+            "sou9na_currentUser",
+            JSON.stringify(currentUser)
+        );
+
+    }else{
+
+        localStorage.removeItem(
+            "sou9na_currentUser"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   AUTH UI
+===================================================== */
+
+
+function updateAuthUI(){
+
+    const loginBtn =
+        document.getElementById("loginBtn");
+
+    const logoutBtn =
+        document.getElementById("logoutBtn");
+
+
+    if(currentUser){
+
+        loginBtn.classList.add("hidden");
+
+        logoutBtn.classList.remove("hidden");
+
+    }else{
+
+        loginBtn.classList.remove("hidden");
+
+        logoutBtn.classList.add("hidden");
+
+    }
+
+}
+
+
+/* =====================================================
+   AUTH MODAL
+===================================================== */
+
+
+function openAuth(){
+
+    document
+        .getElementById("authModal")
+        .classList.add("show");
+
+    showLogin();
+
+}
+
+
+function closeAuth(){
+
+    document
+        .getElementById("authModal")
+        .classList.remove("show");
+
+}
+
+
+function showLogin(){
+
+    document
+        .getElementById("loginForm")
+        .classList.remove("hidden");
+
+    document
+        .getElementById("registerForm")
+        .classList.add("hidden");
+
+}
+
+
+function showRegister(){
+
+    document
+        .getElementById("loginForm")
+        .classList.add("hidden");
+
+    document
+        .getElementById("registerForm")
+        .classList.remove("hidden");
+
+}
+
+
+/* =====================================================
+   REGISTER
+===================================================== */
+
+
+function register(){
+
+    const name =
+        document.getElementById("registerName")
+        .value.trim();
+
+    const phone =
+        document.getElementById("registerPhone")
+        .value.trim();
+
+    const email =
+        document.getElementById("registerEmail")
+        .value.trim()
+        .toLowerCase();
+
+    const password =
+        document.getElementById("registerPassword")
+        .value;
+
+
+    if(!name || !phone || !email || !password){
+
+        alert(
+            "Remplis tous les champs."
+        );
+
+        return;
+    }
+
+
+    if(password.length < 6){
+
+        alert(
+            "Le mot de passe doit contenir au moins 6 caractères."
+        );
+
+        return;
+    }
+
+
+    const existingUser =
+        users.find(
+            user =>
+                user.email === email
+        );
+
+
+    if(existingUser){
+
+        alert(
+            "Un compte avec cet email existe déjà."
+        );
+
+        return;
+    }
+
+
+    const user = {
+
+        id:
+            Date.now().toString(),
+
+        name:name,
+
+        phone:phone,
+
+        email:email,
+
+        password:password
+
+    };
+
+
+    users.push(user);
+
+    saveUsers();
+
+
+    currentUser = {
+
+        id:user.id,
+
+        name:user.name,
+
+        phone:user.phone,
+
+        email:user.email
+
+    };
+
+
+    saveCurrentUser();
+
+    updateAuthUI();
+
+    closeAuth();
+
+
+    document.getElementById("registerName").value="";
+    document.getElementById("registerPhone").value="";
+    document.getElementById("registerEmail").value="";
+    document.getElementById("registerPassword").value="";
+
+
+    alert(
+        "Compte créé avec succès 🎉"
+    );
+
+}
+
+
+/* =====================================================
+   LOGIN
+===================================================== */
+
+
+function login(){
+
+    const email =
+        document.getElementById("loginEmail")
+        .value.trim()
+        .toLowerCase();
+
+    const password =
+        document.getElementById("loginPassword")
+        .value;
+
+
+    if(!email || !password){
+
+        alert(
+            "Remplis tous les champs."
+        );
+
+        return;
+    }
+
+
+    const user =
+        users.find(
+            u =>
+                u.email === email &&
+                u.password === password
+        );
+
+
+    if(!user){
+
+        alert(
+            "Email ou mot de passe incorrect."
+        );
+
+        return;
+    }
+
+
+    currentUser = {
+
+        id:user.id,
+
+        name:user.name,
+
+        phone:user.phone || "",
+
+        email:user.email
+
+    };
+
+
+    saveCurrentUser();
+
+    updateAuthUI();
+
+    closeAuth();
+
+
+    document.getElementById("loginEmail").value="";
+    document.getElementById("loginPassword").value="";
+
+
+    alert(
+        "Connexion réussie ✅"
+    );
+
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+
+function logout(){
+
+    currentUser = null;
+
+    saveCurrentUser();
+
+    updateAuthUI();
+
+
+    alert(
+        "Déconnexion réussie."
+    );
+
+}
+
+
+/* =====================================================
+   ADD PRODUCT
+===================================================== */
+
+
+function addProduct(){
+
+    if(!currentUser){
+
+        alert(
+            "Tu dois te connecter pour vendre un produit."
+        );
+
+        openAuth();
+
+        return;
+    }
+
+
+    document
+        .getElementById("productModal")
+        .classList.add("show");
+
+}
+
+
+function closeProduct(){
+
+    document
+        .getElementById("productModal")
+        .classList.remove("show");
+
+}
+
+
+/* =====================================================
+   PUBLISH PRODUCT
+===================================================== */
+
+
+function publishProduct(){
+
+    if(!currentUser){
+
+        closeProduct();
+
+        openAuth();
+
+        return;
+    }
+
+
+    const name =
+        document.getElementById("productName")
+        .value.trim();
+
+
+    const price =
+        document.getElementById("productPrice")
+        .value;
+
+
+    const category =
+        document.getElementById("productCategory")
+        .value;
+
+
+    const location =
+        document.getElementById("productLocation")
+        .value.trim();
+
+
+    const image =
+        document.getElementById("productImage")
+        .value.trim();
+
+
+    const description =
+        document.getElementById("productDescription")
+        .value.trim();
+
+
+    if(
+        !name ||
+        !price ||
+        !category ||
+        !location
+    ){
+
+        alert(
+            "Remplis les informations obligatoires."
+        );
+
+        return;
+    }
+
+
+    const newProduct = {
+
+        id:
+            Date.now(),
+
+        name:name,
+
+        price:Number(price),
+
+        category:category,
+
+        location:location,
+
+        image:
+            image ||
+            "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900",
+
+        description:
+            description ||
+            "Aucune description.",
+
+        owner:
+            currentUser.id,
+
+        ownerName:
+            currentUser.name,
+
+        phone:
+            currentUser.phone || ""
+
+    };
+
+
+    products.unshift(newProduct);
+
+    saveProducts();
+
+    updateProducts();
+
+    closeProduct();
+
+    clearProductForm();
+
+
+    alert(
+        "Produit publié avec succès 🎉"
+    );
+
+}
+
+
+/* =====================================================
+   CLEAR FORM
+===================================================== */
+
+
+function clearProductForm(){
+
+    document.getElementById("productName").value="";
+
+    document.getElementById("productPrice").value="";
+
+    document.getElementById("productCategory").value="";
+
+    document.getElementById("productLocation").value="";
+
+    document.getElementById("productImage").value="";
+
+    document.getElementById("productDescription").value="";
+
+}
+
+
+/* =====================================================
+   DISPLAY PRODUCTS
+===================================================== */
+
+
+function updateProducts(){
+
+    const grid =
+        document.getElementById(
+            "productsGrid"
+        );
+
+
+    const search =
+        document.getElementById(
+            "searchInput"
+        )
+        .value
+        .trim()
+        .toLowerCase();
+
+
+    const category =
+        document.getElementById(
+            "categoryFilter"
+        )
+        .value;
+
+
+    const filtered =
+        products.filter(product => {
+
+            const matchesSearch =
+
+                product.name
+                    .toLowerCase()
+                    .includes(search)
+
+                ||
+
+                product.category
+                    .toLowerCase()
+                    .includes(search)
+
+                ||
+
+                product.location
+                    .toLowerCase()
+                    .includes(search);
+
+
+            const matchesCategory =
+
+                category === "all" ||
+
+                product.category === category;
+
+
+            return (
+                matchesSearch &&
+                matchesCategory
+            );
+
+        });
+
+
+    grid.innerHTML = "";
+
+
+    if(filtered.length === 0){
+
+        grid.innerHTML = `
+
+            <div class="empty">
+
+                <div style="font-size:40px;">
+                    🔍
+                </div>
+
+                <h3>
+                    Aucun produit trouvé
+                </h3>
+
+                <p>
+                    Essaie une autre recherche.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    filtered.forEach(product => {
+
+        const card =
+            document.createElement("div");
+
+
+        card.className =
+            "product-card";
+
+
+        card.onclick =
+            function(){
+
+                openDetails(product.id);
+
+            };
+
+
+        card.innerHTML = `
+
+            <img
+                class="product-image"
+                src="${escapeHTML(product.image)}"
+                alt="${escapeHTML(product.name)}"
+                onerror="
+                    this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900'
+                "
+            >
+
+            <div class="product-info">
+
+                <div class="product-category">
+                    ${escapeHTML(product.category)}
+                </div>
+
+                <h3>
+                    ${escapeHTML(product.name)}
+                </h3>
+
+                <div class="price">
+                    ${Number(product.price).toLocaleString()} DT
+                </div>
+
+                <div class="location">
+                    📍 ${escapeHTML(product.location)}
+                </div>
+
+                <div class="owner">
+                    👤 ${escapeHTML(product.ownerName || "Vendeur")}
+                </div>
+
+            </div>
+
+        `;
+
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+/* =====================================================
+   PRODUCT DETAILS
+===================================================== */
+
+
+function openDetails(id){
+
+    const product =
+        products.find(
+            p => p.id === id
+        );
+
+
+    if(!product){
+
+        return;
+    }
+
+
+    const details =
+        document.getElementById(
+            "detailsContent"
+        );
+
+
+    const isOwner =
+        currentUser &&
+        product.owner === currentUser.id;
+
+
+    details.innerHTML = `
+
+        <img
+            class="details-image"
+            src="${escapeHTML(product.image)}"
+            alt="${escapeHTML(product.name)}"
+            onerror="
+                this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900'
+            "
+        >
+
+        <div class="details-category">
+            ${escapeHTML(product.category)}
+        </div>
+
+        <h2 class="details-title">
+            ${escapeHTML(product.name)}
+        </h2>
+
+        <div class="details-price">
+            ${Number(product.price).toLocaleString()} DT
+        </div>
+
+        <div class="details-info">
+
+            <p>
+                📍 <strong>Localisation :</strong>
+                ${escapeHTML(product.location)}
+            </p>
+
+            <p>
+                👤 <strong>Vendeur :</strong>
+                ${escapeHTML(product.ownerName || "Vendeur")}
+            </p>
+
+        </div>
+
+        <p style="
+            color:#666;
+            line-height:1.7;
+        ">
+            ${escapeHTML(product.description)}
+        </p>
+
+        ${
+            isOwner
+            ?
+            `
+            <div class="contact-box">
+
+                <strong>
+                    C'est ton produit
+                </strong>
+
+                <br><br>
+
+                <button
+                    class="btn-danger"
+                    onclick="deleteProduct(${product.id});closeDetails();"
+                >
+                    🗑️ Supprimer le produit
+                </button>
+
+            </div>
+            `
+            :
+            `
+            <div class="contact-box">
+
+                <strong>
+                    📞 Contacter le vendeur
+                </strong>
+
+                ${
+                    currentUser
+                    ?
+                    `
+                    ${
+                        product.phone
+                        ?
+                        `
+                        <div class="phone-number">
+                            ${escapeHTML(product.phone)}
+                        </div>
+
+                        <a
+                            href="tel:${escapeHTML(product.phone)}"
+                            style="text-decoration:none;"
+                        >
+                            <button class="btn-success">
+                                📞 Appeler
+                            </button>
+                        </a>
+                        `
+                        :
+                        `
+                        <p style="
+                            color:#777;
+                            margin-top:10px;
+                        ">
+                            Le vendeur n'a pas ajouté de numéro.
+                        </p>
+                        `
+                    }
+                    `
+                    :
+                    `
+                    <p style="
+                        color:#777;
+                        margin-top:10px;
+                    ">
+                        Connecte-toi pour voir les
+                        coordonnées du vendeur.
+                    </p>
+
+                    <button
+                        class="btn-primary"
+                        style="margin-top:12px;"
+                        onclick="closeDetails();openAuth();"
+                    >
+                        Se connecter
+                    </button>
+                    `
+                }
+
+            </div>
+            `
+        }
+
+    `;
+
+
+    document
+        .getElementById("detailsModal")
+        .classList.add("show");
+
+}
+
+
+function closeDetails(){
+
+    document
+        .getElementById("detailsModal")
+        .classList.remove("show");
+
+}
+
+
+/* =====================================================
+   DELETE PRODUCT
+===================================================== */
+
+
+function deleteProduct(id){
+
+    if(!currentUser){
+
+        alert(
+            "Tu dois être connecté."
+        );
+
+        return;
+    }
+
+
+    const product =
+        products.find(
+            p => p.id === id
+        );
+
+
+    if(!product){
+
+        return;
+    }
+
+
+    if(product.owner !== currentUser.id){
+
+        alert(
+            "Tu ne peux supprimer que tes propres produits."
+        );
+
+        return;
+    }
+
+
+    const confirmed =
+        confirm(
+            `Supprimer "${product.name}" ?`
+        );
+
+
+    if(!confirmed){
+
+        return;
+    }
+
+
+    products =
+        products.filter(
+            p => p.id !== id
+        );
+
+
+    saveProducts();
+
+    updateProducts();
+
+    renderMyProducts();
+
+
+    alert(
+        "Produit supprimé 🗑️"
+    );
+
+}
+
+
+/* =====================================================
+   MY PRODUCTS
+===================================================== */
+
+
+function openMyProducts(){
+
+    if(!currentUser){
+
+        alert(
+            "Connecte-toi pour voir tes produits."
+        );
+
+        openAuth();
+
+        return;
+    }
+
+
+    document
+        .getElementById("myProductsModal")
+        .classList.add("show");
+
+
+    document
+        .getElementById("accountName")
+        .textContent =
+            currentUser.name;
+
+
+    document
+        .getElementById("accountEmail")
+        .textContent =
+            currentUser.email;
+
+
+    document
+        .getElementById("avatar")
+        .textContent =
+            currentUser.name
+                .charAt(0)
+                .toUpperCase();
+
+
+    renderMyProducts();
+
+}
+
+
+function closeMyProducts(){
+
+    document
+        .getElementById("myProductsModal")
+        .classList.remove("show");
+
+}
+
+
+function renderMyProducts(){
+
+    if(!currentUser){
+
+        return;
+    }
+
+
+    const list =
+        document.getElementById(
+            "myProductsList"
+        );
+
+
+    const myProducts =
+        products.filter(
+            p =>
+                p.owner === currentUser.id
+        );
+
+
+    document
+        .getElementById("myProductsCount")
+        .textContent =
+            `${myProducts.length} produit(s)`;
+
+
+    list.innerHTML = "";
+
+
+    if(myProducts.length === 0){
+
+        list.innerHTML = `
+
+            <div class="empty">
+
+                <div style="font-size:35px;">
+                    📦
+                </div>
+
+                <p>
+                    Tu n'as encore publié aucun produit.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    myProducts.forEach(product => {
+
+        const item =
+            document.createElement("div");
+
+
+        item.className =
+            "my-product";
+
+
+        item.innerHTML = `
+
+            <img
+                src="${escapeHTML(product.image)}"
+                alt="${escapeHTML(product.name)}"
+                onerror="
+                    this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900'
+                "
+            >
+
+            <div class="my-product-info">
+
+                <div class="my-product-name">
+                    ${escapeHTML(product.name)}
+                </div>
+
+                <div class="my-product-price">
+                    ${Number(product.price).toLocaleString()} DT
+                </div>
+
+                <div class="my-product-location">
+                    📍 ${escapeHTML(product.location)}
+                </div>
+
+            </div>
+
+            <button
+                class="btn-danger"
+                onclick="deleteProduct(${product.id})"
+            >
+                🗑️
+            </button>
+
+        `;
+
+
+        list.appendChild(item);
+
+    });
+
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+
+function scrollProducts(){
+
+    document
+        .getElementById("products")
+        .scrollIntoView({
+            behavior:"smooth"
+        });
+
+}
+
+
+function showHome(){
+
+    window.scrollTo({
+
+        top:0,
+
+        behavior:"smooth"
+
+    });
+
+}
+
+
+/* =====================================================
+   SECURITY / HTML ESCAPE
+===================================================== */
+
+
+function escapeHTML(value){
+
+    const div =
+        document.createElement("div");
+
+    div.textContent =
+        value ?? "";
+
+    return div.innerHTML;
+
+}
+
+
+/* =====================================================
+   CLOSE MODALS OUTSIDE
+===================================================== */
+
+
+document
+    .querySelectorAll(".modal")
+    .forEach(modal => {
+
+        modal.addEventListener(
+            "click",
+            function(e){
+
+                if(e.target === this){
+
+                    this.classList.remove("show");
+
+                }
+
+            }
+        );
+
+    });
+
+
+/* =====================================================
+   START
+===================================================== */
+
+
+updateAuthUI();
+
+updateProducts();
+
+</script>
+
+</body>
+</html>
+```
